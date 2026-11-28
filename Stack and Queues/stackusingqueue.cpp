@@ -37,4 +37,32 @@ public:
 
 int main() {
 
+    myStack st;
+
+    int t;
+    cin >> t;
+
+    while (t--) {
+
+        int op;
+        cin >> op;
+
+        if (op == 1) {
+            int x;
+            cin >> x;
+            st.push(x);
+        }
+
+        else if (op == 2) {
+            st.pop();
+        }
+
+        else if (op == 3) {
+            cout << st.top() << '\n';
+        }
+
+        else if (op == 4) {
+            cout << st.size() << '\n';
+        }
+    }
 }
