@@ -9,13 +9,10 @@ vector<int> nge(vector<int> nums)
 
     for (int i = 0; i < n; i++)
     {
-        int mini = INT_MAX;
-        for (int j = i; j < n; j++)
-        {
-            if (nums[i] < nums[j] && nums[j] < mini)
-            {
-                mini = nums[j];
-                ans[i] = nums[j];
+        for (int j = i + 1; j < n; j++) {
+            if (nums[j] > nums[i]) {
+                ans[i] = nums[j]; 
+                break; 
             }
         }
     }
