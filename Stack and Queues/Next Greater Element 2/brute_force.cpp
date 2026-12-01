@@ -6,27 +6,12 @@ vector<int> nge2(vector<int> nums)
     int n = nums.size();
     vector<int> ans(n, -1);
 
-    for (int i = 0; i < n; i++)
-    {
-        for (int j = i + 1; j < n; j++)
-        {
-            if (nums[j] > nums[i])
-            {
-                ans[i] = nums[j];
-                break;
-            }
-        }
-        // this for loop should be accessed only when
-        // the first one doesn't return any value.
-        if (ans[i] == -1)
-        {
-            for (int j = 0; j < i; j++)
-            {
-                if (nums[j] > nums[i])
-                {
-                    ans[i] = nums[j];
-                    break;
-                }
+    for (int i = 0; i < n; i++) {
+        for (int j = 1; j < n; j++) {
+            int idx = (i + j) % n; 
+            if (nums[i] < nums[idx]) {
+                ans[i] = nums[idx]; 
+                break; 
             }
         }
     }
