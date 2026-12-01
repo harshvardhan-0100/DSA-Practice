@@ -10,8 +10,7 @@ vector<int> nfe(vector<int> nums) {
             st.pop(); 
         }
 
-        if (st.empty()) ans[i] == -1; 
-        else ans[i] = st.top(); 
+        if (!st.empty()) ans[i] = st.top(); 
 
         st.push(nums[i]); 
     }
